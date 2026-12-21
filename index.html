@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>theus mnzs — Estúdio de Design Estratégico</title>
-  <meta name="description" content="Criação de marcas, sites de alta conversão e design por assinatura para empresas que lideram seus mercados." />
+  <title>theus mnzs — Design Estratégico para Médicos de Sucesso</title>
+  <meta name="description" content="Criação de marcas, sites de alta conversão e design por assinatura para médicos que buscam se tornar referência." />
 
   <!-- Google Fonts: Bricolage Grotesque & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -208,6 +208,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+
+    .brand-logo-img {
+      height: 28px; /* ajuste a altura conforme a proporção do seu SVG */
+      width: auto;
+      display: block;
     }
 
     .brand-logo .word-theus {
@@ -1127,7 +1133,6 @@
 
     .case-cover-frame {
       width: 100%;
-      aspect-ratio: 16 / 9;
       border-radius: 28px;
       overflow: hidden;
       background-color: var(--bg-cream);
@@ -1137,8 +1142,8 @@
 
     .case-cover-frame img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
     }
 
     .case-deliverables-header {
@@ -1164,25 +1169,38 @@
       font-weight: 500;
     }
 
+    .case-narrative-row {
+      width: 100%;
+      margin-bottom: 48px;
+    }
+
+    .case-narrative-text {
+      width: 100%;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-dark-muted);
+      white-space: pre-line;
+    }
+
     .case-gallery-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
+      grid-template-columns: 1fr;
+      gap: clamp(32px, 5vh, 56px);
       margin-bottom: clamp(64px, 9vh, 104px);
     }
 
     .case-gallery-item {
-      border-radius: 24px;
+      width: 100%;
+      border-radius: 28px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
       background-color: var(--bg-cream);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-elevated);
     }
 
     .case-gallery-item img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
+      display: block;
       transition: transform 0.6s var(--ease-out-expo);
     }
 
@@ -1460,20 +1478,19 @@
        ======================================================================== -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" id="logoHomeLink" aria-label="theus mnzs início">
-        <span class="word-theus">theus</span>
-        <span class="word-mnzs">mnzs</span>
+<a href="#inicio" class="brand-logo" id="logoHomeLink" aria-label="theus mnzs início">
+        <img src="./assets-projetos/header-logo/logo.svg" alt="theus mnzs" class="brand-logo-img" />
       </a>
 
       <nav class="nav-pill" aria-label="Navegação principal">
         <a href="#projetos" class="nav-link" data-nav-target="projetos">
-          <span class="kinetic-text"><span>Projetos</span><span>Projetos</span></span>
+          <span class="kinetic-text"><span>Portfólio</span><span>Portfólio</span></span>
         </a>
         <a href="#trajetoria" class="nav-link" data-nav-target="trajetoria">
-          <span class="kinetic-text"><span>Trajetória</span><span>Trajetória</span></span>
+          <span class="kinetic-text"><span>Resultados</span><span>Resultados</span></span>
         </a>
         <a href="#precos" class="nav-link" data-nav-target="precos">
-          <span class="kinetic-text"><span>Preços</span><span>Preços</span></span>
+          <span class="kinetic-text"><span>Planos</span><span>Planos</span></span>
         </a>
         <a href="#feedbacks" class="nav-link" data-nav-target="feedbacks">
           <span class="kinetic-text"><span>Feedbacks</span><span>Feedbacks</span></span>
@@ -1501,9 +1518,9 @@
 
   <!-- Drawer Mobile -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="#projetos" data-nav-target="projetos">Projetos</a>
-    <a href="#trajetoria" data-nav-target="trajetoria">Trajetória</a>
-    <a href="#precos" data-nav-target="precos">Preços</a>
+    <a href="#projetos" data-nav-target="projetos">Portfólio</a>
+    <a href="#trajetoria" data-nav-target="trajetoria">Resultados</a>
+    <a href="#precos" data-nav-target="precos">Planos</a>
     <a href="#feedbacks" data-nav-target="feedbacks">Feedbacks</a>
     <button type="button" class="btn-pill btn-light" style="margin-top:8px; width:100%;" data-whatsapp="Olá! Gostaria de iniciar um projeto com o estúdio theus mnzs.">
       Iniciar Projeto
@@ -1711,6 +1728,10 @@
           <div class="case-deliverables-chips" id="caseDeliverables"></div>
         </div>
 
+        <div class="case-narrative-row" id="caseNarrativeSection">
+          <p class="case-narrative-text" id="caseNarrativeText"></p>
+        </div>
+
         <div class="case-gallery-grid" id="caseGallery"></div>
 
         <div class="case-bottom-actions">
@@ -1750,8 +1771,7 @@
       <div class="footer-main">
         <div>
           <a href="#inicio" class="brand-logo" id="footerLogoLink">
-            <span class="word-theus">theus</span>
-            <span class="word-mnzs">mnzs</span>
+            <img src="./assets-projetos/header-logo/logo.svg" alt="theus mnzs" class="brand-logo-img" />
           </a>
           <p class="footer-tagline">
             Estúdio independente de branding, interfaces digitais e design por assinatura voltado para negócios de alto valor.
@@ -1762,15 +1782,15 @@
           <div>
             <div class="footer-col-title">Navegação</div>
             <ul class="footer-links">
-              <li><a href="#projetos" data-nav-target="projetos">Projetos</a></li>
-              <li><a href="#trajetoria" data-nav-target="trajetoria">Trajetória</a></li>
-              <li><a href="#precos" data-nav-target="precos">Preços</a></li>
+              <li><a href="#projetos" data-nav-target="projetos">Portfólio</a></li>
+              <li><a href="#trajetoria" data-nav-target="trajetoria">Resultados</a></li>
+              <li><a href="#precos" data-nav-target="precos">Planos</a></li>
               <li><a href="#feedbacks" data-nav-target="feedbacks">Feedbacks</a></li>
             </ul>
           </div>
 
           <div>
-            <div class="footer-col-title">Disciplinas</div>
+            <div class="footer-col-title">Serviços</div>
             <ul class="footer-links">
               <li><a href="#projetos" data-filter-jump="Marcas e Identidades Visuais">Identidade Visual</a></li>
               <li><a href="#projetos" data-filter-jump="Sites e Landing Pages">Sites & Landing Pages</a></li>
@@ -1779,11 +1799,12 @@
           </div>
 
           <div>
-            <div class="footer-col-title">Contato</div>
+            <div class="footer-col-title">Contatos</div>
             <ul class="footer-links">
               <li><a href="#" data-whatsapp="Olá! Gostaria de iniciar um projeto com o estúdio theus mnzs.">Iniciar Projeto</a></li>
-              <li><a href="#" data-whatsapp="Olá! Gostaria de solicitar uma proposta personalizada.">WhatsApp Direto</a></li>
-              <li><a href="mailto:contato@theusmnzs.com">contato@theusmnzs.com</a></li>
+              <li><a href="https://www.behance.net/theushmdesign">Behance</a></li>
+              <li><a href="https://www.instagram.com/theus.design">Instagram</a></li>
+              <li><a href="mailto:theushmdesign@gmail.com">E-mail</a></li>
             </ul>
           </div>
         </div>
@@ -1792,9 +1813,8 @@
       <div class="footer-bottom-pill">
         <span>© 2026 theus mnzs. Todos os direitos reservados.</span>
         <div class="footer-socials">
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://behance.net" target="_blank" rel="noopener noreferrer">Behance</a>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/theus.design" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.behance.net/theushmdesign" target="_blank" rel="noopener noreferrer">Behance</a>
         </div>
       </div>
     </div>
@@ -1813,46 +1833,68 @@
 
     // Base de Dados CMS de Projetos
     const PROJECTS_CMS = [
-      {
-        id: "maison-verre",
-        title: "Maison Verre Arquitetura",
-        client: "Maison Verre Studio",
-        year: "2026",
+{
+        id: "dra-larissa-maia",
+        title: "Dra. Larissa Maia - Biomédica Esteta",
+        client: "Dra. Larissa Maia",
+        year: "2024",
         category: "Marcas e Identidades Visuais",
-        summary: "Sistema de identidade visual minimalista, direção tipográfica e papelaria tátil para escritório de arquitetura residencial contemporânea.",
-        cover: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85",
-        deliverables: ["Logotipo & Monograma", "Sistema Tipográfico", "Papelaria & Impressos", "Direção Fotográfica", "Brandbook Digital"],
+        summary: "Identidade visual estratégica e sistema de marca para biomédica esteta especializada em cuidados com mulheres maduras.",
+        cover: "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-00.png",
+        deliverables: ["Logotipo & Variações", "Paleta de Cores e Tipografia", "Papelaria & Impressos", "Direção Fotográfica", "Livro de Diretrizes de Marca"],
+        narrativeText: "Larissa Maia é biomédica esteta e dedica seu trabalho ao cuidado de mulheres maduras. Sua abordagem une ciência, escuta e planejamento em jornadas personalizadas que respeitam a história e o tempo de cada paciente.\n\nEm um mercado marcado por procedimentos isolados e promessas imediatas, o desafio era expressar uma visão de cuidado completo, contínuo e individual. Sob o conceito “Estética que começa por você”, desenvolvemos uma identidade que combina sofisticação e acolhimento, trazendo uma tipografia elegante, formas fluidas e tons quentes que acolhem e aconchegam seu público-alvo.\n\nUma marca que traduz atenção individual em cada ponto de contato. Da comunicação aos ambientes, o projeto aproxima autoridade profissional e sensibilidade, apresentando a estética como uma jornada de cuidado construída em torno de cada mulher.",
         gallery: [
-          "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-          "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85"
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-01.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-02.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-03.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-04.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-05.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-06.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-07.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-08.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-09.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-10.png",
+          "/assets-projetos/marca-e-identidade/larissa-maia/larissa-maia-11.png"
         ]
       },
       {
-        id: "instituto-lumina",
-        title: "Instituto Lumina Longevidade",
-        client: "Instituto Lumina",
-        year: "2026",
-        category: "Sites e Landing Pages",
+        id: "dra-tainah-marques",
+        title: "Dra Tainah Marques - Nutrologia Funcional",
+        client: "Dra Tainah Marques",
+        year: "2024",
+        category: "Marcas e Identidades Visuais",
         summary: "Experiência web editorial e plataforma de agendamento médico projetada para transmitir precisão clínica e acolhimento humano.",
-        cover: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",
-        deliverables: ["UI/UX Design Responsivo", "Arquitetura de Conversão", "Design System Web", "Copywriting Estrutural", "Otimização SEO & Performance"],
+        cover: "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-00.png",
+        deliverables: ["Logotipo & Variações", "Paleta de Cores e Tipografia", "Papelaria & Impressos", "Direção Fotográfica", "Livro de Diretrizes de Marca"],
+        narrativeText: "Durante anos, o emagrecimento foi sinônimo de sacrifício, pressa e padrões inalcançáveis. Em meio a esse cenário, a Dra. Tainah Marques escolheu trilhar um caminho diferente. Escolheu se rebelar contra o padrões do seu nicho e ir por um caminho mais gentil, consciente e humano.\n\nTudo começou com a vontade de cuidar de verdade. De olhar cada paciente nos olhos, entender suas histórias, suas rotinas, suas dores e desejos. Porque ela sabia que transformar um corpo vai muito além da balança. É sobre devolver autoestima, disposição, alegria de viver. É sobre resgatar a mulher que, por trás de tantas responsabilidades, quer se reencontrar.\n\nFoi com esse propósito que nasceu sua marca: uma extensão do seu jeito de cuidar. Nesse projeto traduzimos tudo o que a Dra. Tainah acredita: acolhimento, saúde integral, beleza que começa dentro. Hoje, ela segue ajudando mulheres reais a redescobrirem sua melhor versão, com leveza, confiança e uma nova forma de enxergar o próprio corpo: como casa, como templo, como fonte de vida.",
         gallery: [
-          "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
-          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=85"
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-01.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-02.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-03.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-04.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-05.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-06.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-07.png",
+          "/assets-projetos/marca-e-identidade/tainah-marques/dra-tainah-08.png"
         ]
       },
       {
-        id: "kinetik-treasury",
-        title: "Kinetik Treasury Platform",
-        client: "Kinetik Financial",
-        year: "2025",
-        category: "Design por Assinatura",
+        id: "dr-clayton-guimaraes",
+        title: "Dr. Clayton Guimarães - Nutrologia e Performance",
+        client: "Dr. Clayton Guimarães",
+        year: "2024",
+        category: "Marcas e Identidades Visuais",
         summary: "Evolução contínua de produto SaaS, dashboards financeiros, decks para investidores e campanhas digitais em ritmo ágil semanal.",
-        cover: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85",
-        deliverables: ["Design de Produto & UI", "Component Library Figma", "Pitch Deck Série A", "Landing Pages de Aquisição", "Criativos de Performance"],
+        cover: "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-01.webp",
+        deliverables: ["Logotipo & Variações", "Paleta de Cores e Tipografia", "Papelaria & Impressos", "Direção Fotográfica", "Livro de Diretrizes de Marca"],
+        narrativeText: "O projeto marcou o lançamento do Dr. Clayton no mercado da nutrologia, e esse foi um dos principais desafios: criar uma marca para um médico recém-formado que, apesar de sua experiência limitada, já possuía uma visão estratégica e procedimentos inovadores. A comunicação precisava destacar esses diferenciais de forma eficiente para atrair seus futuros pacientes.\n\nTransformação em cada detalhe: Após algumas sessões de workshops interativos, conseguimos extrair o seu objetivo primordial: superar o foco exclusivo na saúde e se dedicar a transformar vidas com a nutrologia. Transformação tornou-se o principal pilar de sua marca. Refinando ainda mais esse objetivo, desenvolvemos o seguinte manifesto: Muito além de saúde, você merece transformar a sua vida!\n\n Unindo o símbolo da transformação às suas iniciais e utilizando traços que remetem à sofisticação, criamos o seu logotipo. A partir dele, desenvolvemos toda a identidade visual, focando em destacar graficamente os conceitos de sofisticação, credibilidade e, principalmente, transformação.",
         gallery: [
-          "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=85",
-          "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=85"
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-02.webp",
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-03.webp",
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-04.webp",
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-05.png",
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-06.png",
+          "/assets-projetos/marca-e-identidade/clayton-guimaraes/clayton-guimaraes-07.webp"
         ]
       },
       {
@@ -1958,7 +2000,7 @@
         },
         {
           name: "Expansion",
-          price: "R$ 4.000",
+          price: "R$ 6.000",
           period: "/ projeto",
           desc: "Para clínicas e profissionais que estão buscando expandir sua marca para a próxima fase.",
           features: [
@@ -1972,7 +2014,7 @@
       ],
       "Sites e Landing Pages": [
         {
-          name: "Landing Page One Page",
+          name: "Landing Page",
           price: "R$ 2.000",
           period: "/ página",
           desc: "Site de página única para apresentar você e seus serviços com clareza, sofisticação e performance de conversão.",
@@ -1980,75 +2022,65 @@
             "Estrutura narrativa focada em conversão",
             "Design exclusivo 100% responsivo",
             "Micro-interações e carregamento ultra-leve",
-            "Integração direta com WhatsApp e CRM",
-            "Entrega pronta para publicar em 10 dias"
+            "Consultoria para aquisição de domínio e hospedagem",
           ]
         },
         {
           name: "Site Institucional",
-          price: "R$ 3.500",
+          price: "R$ 4.000",
           period: "/ projeto",
           desc: "Site completo com múltiplas páginas, blog e CMS para médicos e clínicas que desejam autoridade digital.",
           features: [
-            "Até 6 páginas estratégicas sob medida",
-            "CMS dinâmico para portfólio ou artigos",
-            "SEO técnico on-page e velocidade otimizada",
-            "Animações suaves e experiência mobile nativa",
-            "Treinamento de gestão e suporte pós-go-live"
+            "Até 5 páginas estratégicas sob medida",
+            "SEO estratégico para te ranquear melhor nas ferramentas de busca",
+            "Configuração para ser encontrado por inteligências artificiais",
+            "Otimização de velocidade e performance para smartphones e computadores",
+            "Consultoria para aquisição de domínio e hospedagem",
           ]
         },
         {
           name: "Site Institucional + Sistema de Agendamento de Consultas",
-          price: "R$ 8.000",
+          price: "R$ 9.000",
           period: "/ projeto",
           desc: "Plataforma digital sob medida com design system completo, múltiplas coleções CMS e motion avançado.",
           features: [
-            "Arquitetura de informação e protótipo interativo",
-            "Design system escalável em Figma",
-            "Páginas ilimitadas via estrutura modular",
-            "Performance máxima e acessibilidade AA",
-            "Suporte prioritário dedicado por 45 dias"
+            "Tudo do 'Site Institucional'",
+            "Ferramenta de agendamento de consultas integrada com WhatsApp e Google Calendar",
+            "Sistema de gestão de pacientes e histórico de consultas",
+            "CRM integrado para acompanhamento de leads e pacientes",
           ]
         }
       ],
       "Design por Assinatura": [
         {
-          name: "Sprint Criativo",
-          price: "R$ 4.200",
+          name: "Follow Designer",
+          price: "R$ 1.200",
           period: "/ mês",
-          desc: "Demandas contínuas de design para marcas que precisam de agilidade sem contratar equipe interna.",
+          desc: "12 solicitações de design por mês para médicos que precisam de entregas rápidas e consistentes.",
           features: [
-            "1 solicitação ativa por vez",
-            "Entregas médias a cada 48h úteis",
-            "Social media, apresentações e peças digitais",
-            "Revisões ilimitadas até aprovação",
-            "Pause ou cancele quando quiser"
+            "As solicitações podem ser: postagens para redes sociais, apresentações, banners digitais, anúncios e peças gráficas",
           ]
         },
         {
-          name: "Parceiro de Marca & Web",
-          price: "R$ 6.800",
+          name: "Partner Designer",
+          price: "R$ 2.500",
           period: "/ mês",
-          desc: "Nosso plano mais escolhido: design de marca, landing pages e ativos de produto em fluxo contínuo.",
+          desc: "12 solicitações de design e 6 de edição de vídeos por mês para médicos que buscam agilidade e qualidade.",
           features: [
-            "2 solicitações ativas simultaneamente",
-            "Landing pages, UI design e campanhas",
-            "Atualizações contínuas no seu site",
-            "Canal direto com o diretor criativo",
-            "Prioridade na fila de entregas"
+            "As solicitações podem ser: postagens para redes sociais, apresentações, banners digitais, anúncios e peças gráficas",
+            "Edição de 6 vídeos curtos para redes sociais (até 60 segundos)",
           ]
         },
         {
-          name: "Direção Criativa Dedicada",
-          price: "R$ 10.900",
-          period: "/ mês",
-          desc: "Para empresas e startups em escala que precisam de um braço sênior de branding e produto.",
+          name: "In-House Designer",
+          price: "Personalizado",
+          period: "",
+          desc: "Plano personalizado, montado para suprir suas necessidades de design, branding e marketing digital com acompanhamento estratégico.",
           features: [
-            "Fluxo paralelo de branding, UI/UX e web",
-            "Gestão e evolução do Design System",
-            "Reuniões quinzenais de alinhamento estratégico",
-            "Entregas expressas em 24h a 48h",
-            "Acompanhamento executivo dedicado"
+            "Serviços de design, branding e marketing digital sob medida",
+            "Edição de vídeos, motion graphics e animações",
+            "Criação de sites e sistemas digitais sob medida",
+            "Curadoria de parceiros estratégicos para fotografia, vídeo e impressão",
           ]
         }
       ]
@@ -2318,6 +2350,14 @@
       document.getElementById("caseDeliverables").innerHTML = proj.deliverables
         .map((item) => `<span class="deliverable-chip">${item}</span>`)
         .join("");
+
+      const narrativeSection = document.getElementById("caseNarrativeSection");
+      if (proj.narrativeText) {
+        document.getElementById("caseNarrativeText").textContent = proj.narrativeText;
+        narrativeSection.style.display = "block";
+      } else {
+        narrativeSection.style.display = "none";
+      }
 
       document.getElementById("caseGallery").innerHTML = proj.gallery
         .map((imgUrl, i) => `
